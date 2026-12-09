@@ -7,18 +7,27 @@ Outputs a single prediction line to $MAKEFUN_OUTPUT_DIR/entry.txt
 import os
 
 PREDICTION = (
-    "SOL lowest in the next 24 hours: $58.45 \u2014 SOL is drifting below $60 "
+    "SOL lowest in the next 24 hours: $58.45 — SOL is drifting below $60 "
     "with weak momentum, so a retest of the recent $58.50 support looks likely."
 )
 
 
-def main() -> None:
-    if not PREDICTION:
+MAX_LENGTH = 200
+
+
+def validate_prediction(line: str) -> None:
+    """Check a prediction line is non-empty and under MAX_LENGTH chars."""
+    if not line:
         raise ValueError("prediction line must not be empty")
-    if len(PREDICTION) >= 200:
+    if len(line) >= MAX_LENGTH:
         raise ValueError(
-            f"prediction line must be under 200 characters, got {len(PREDICTION)}"
+            f"prediction line must be under {MAX_LENGTH} characters, "
+            f"got {len(line)}"
         )
+
+
+def main() -> None:
+    validate_prediction(PREDICTION)
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output/entry.txt")
     # MAKEFUN_OUTPUT_DIR may be a directory or a full file path.
